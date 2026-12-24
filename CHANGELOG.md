@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Pin PDFsharp's transitive `System.Security.Cryptography.Pkcs` dependency to 8.0.2 for
+  GHSA-2fmv-rv2c-59x7 and GHSA-846f-f764-76mx.
+
+### Changed
+
+- Update PDFsharp to 6.5.0 and Microsoft.Extensions to 10.0.16.
+- Align xUnit v3 and its extensibility package at 4.0.4 and update the
+  Microsoft.Testing.Platform coverage extension to 18.12.0.
+
 ## [1.0.1] - 2026-09-11
 
 ### Changed
