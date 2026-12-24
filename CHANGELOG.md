@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update PDFsharp to 6.5.0 and Microsoft.Extensions to 10.0.16.
+- Retain PDFsharp 6.2.4 for license-free rendering and update Microsoft.Extensions to 10.0.16.
 - Align xUnit v3 and its extensibility package at 4.0.4 and update the
   Microsoft.Testing.Platform coverage extension to 18.12.0.
 

@@ -6,6 +6,9 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     ignore:
+      # PDFsharp 6.5 fails document generation without a license. Retain 6.2.x patches.
+      - dependency-name: "PDFsharp"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
       # Keep Extensions aligned with the .NET 10 host.
       - dependency-name: "Microsoft.Extensions.*"
         update-types: ["version-update:semver-major"]
