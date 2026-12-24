@@ -5,13 +5,23 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    ignore:
+      # PDFsharp 6.5 fails document generation without a license. Retain 6.2.x patches.
+      - dependency-name: "PDFsharp"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # Keep Extensions aligned with the .NET 10 host.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # CsvHelper 34 replaces CsvConfiguration and the reader/writer APIs.
+      - dependency-name: "CsvHelper"
+        update-types: ["version-update:semver-major"]
     groups:
       microsoft-extensions:
         patterns: ["Microsoft.Extensions.*"]
       openxml:
         patterns: ["DocumentFormat.OpenXml", "ClosedXML", "PDFsharp"]
       test-dependencies:
-        patterns: ["xunit*", "NSubstitute", "coverlet*", "Microsoft.NET.Test.Sdk"]
+        patterns: ["xunit*", "NSubstitute", "coverlet*", "Microsoft.NET.Test.Sdk", "Microsoft.Testing.Extensions.CodeCoverage"]
     labels: ["dependencies"]
     commit-message:
       prefix: "chore(deps)"
